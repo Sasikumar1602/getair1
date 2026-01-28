@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 
 export default function RecordedSessionsSection() {
   return (
@@ -10,7 +11,7 @@ export default function RecordedSessionsSection() {
         <div className="text-center max-w-3xl mx-auto">
           {/* Badge */}
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 bg-gray-50 shadow-sm">
-            <span className="w-2.5 h-2.5 rounded-[3px] bg-blue-600" />
+           <Image src="/icons/bluerectangle.png" alt="" width={14} height={14} />
             <span className="text-xs font-semibold tracking-wide text-gray-800 uppercase">
               Recorded Sessions
             </span>

@@ -341,11 +341,11 @@ export default function MentorsSliderSection() {
 
   return (
     <section className="w-full bg-white">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-20">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-5 py-2 sm:py-5">
         {/* ✅ TOP TAG */}
         <div className="flex justify-center">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-[10px] border border-[#E9E9FF] bg-white shadow-sm">
-            <span className="w-2 h-2 rounded-sm bg-[#4C6FFF]" />
+            <Image src="/icons/bluerectangle.png" alt="" width={14} height={14} />
             <p className="text-[12px] font-semibold tracking-widest text-[#0B1025]">
               MENTORS
             </p>

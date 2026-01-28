@@ -1,105 +1,151 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
+import {
+  BookOpen,
+  Video,
+  Sparkles,
+  FileText,
+  Laptop,
+  Users,
+  MessageCircle,
+  Heart,
+} from "lucide-react";
 
+/* =========================
+   MAIN SECTION
+========================= */
 export default function PowerfulFeaturesLayout() {
   return (
-    <section className="w-full bg-white py-12 sm:py-16">
+    <section className="w-full bg-white py-14 sm:py-20">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
-        {/* ✅ TOP TEXT SECTION */}
-        <div className="text-center mb-10 sm:mb-14">
-          {/* Small Tag */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#E6E6E6] bg-white shadow-sm">
+
+        {/* ===== HEADER ===== */}
+        <div className="text-center mb-14">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-200 bg-white shadow-sm">
             <span className="h-2 w-2 rounded-full bg-[#363DFE]" />
-            <p className="text-[12px] sm:text-[13px] font-semibold tracking-wide text-gray-800">
+            <p className="text-xs font-semibold tracking-wide text-gray-800">
               POWERFUL FEATURES
             </p>
           </div>
 
-          {/* Title */}
-          <h2 className="mt-5 text-[28px] sm:text-[38px] lg:text-[48px] font-extrabold text-[#0B1025] leading-tight">
-            Perks That Power Your Our Application
+          <h2 className="mt-5 text-[28px] sm:text-[40px] font-extrabold text-[#0B1025]">
+            Perks That Power Your Application
           </h2>
 
-          {/* Subtitle */}
-          <p className="mt-4 text-[14px] sm:text-[16px] text-gray-500 max-w-3xl mx-auto leading-relaxed">
-            Our app comes with super-cool features that make competitive study
-            simple and engaging.
+          <p className="mt-4 text-gray-500 max-w-3xl mx-auto">
+            Everything you need for structured, focused, and smart preparation.
           </p>
         </div>
 
-        {/* ✅ GRID LAYOUT */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_520px_1fr] gap-6 lg:gap-10 items-stretch">
-          {/* ✅ LEFT SIDE (2 IMAGES) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6">
-            <BlueImageCard src="/images/lefttop.png" alt="Left Top" />
-            <BlueImageCard
-              src="/images/leftbottom.png"
-              alt="Left Bottom"
-            />
-          </div>
-
-          {/* ✅ CENTER BIG IMAGE */}
-          <CenterBigCard src="/images/center.png" alt="Center Big" />
-
-          {/* ✅ RIGHT SIDE (2 IMAGES) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6">
-            <BlueImageCard
-              src="/images/righttop.png"
-              alt="Right Top"
-            />
-            <BlueImageCard
-              src="/images/rightbottom.png"
-              alt="Right Bottom"
-            />
-          </div>
-        </div>
+        {/* ===== GRID ===== */}
+        <motion.div
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true }}
+          variants={{
+            hidden: {},
+            show: {
+              transition: { staggerChildren: 0.12 },
+            },
+          }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-gray-200 rounded-2xl overflow-hidden"
+        >
+          {features.map((item, i) => (
+            <FeatureCard key={i} {...item} />
+          ))}
+        </motion.div>
       </div>
     </section>
   );
 }
 
 /* =========================
-   ✅ SMALL BLUE IMAGE CARD
+   FEATURE CARD
 ========================= */
-function BlueImageCard({ src, alt }) {
+function FeatureCard({ icon: Icon, title, desc }) {
   return (
     <motion.div
-      whileHover={{ y: -6, scale: 1.02 }}
-      transition={{ duration: 0.25 }}
+      variants={{
+        hidden: { opacity: 0, y: 30 },
+        show: { opacity: 1, y: 0 },
+      }}
+      whileHover={{
+        y: -6,
+        boxShadow: "0px 25px 60px rgba(54,61,254,0.18)",
+      }}
+      transition={{ duration: 0.3 }}
       className="
-        relative overflow-hidden
-        rounded-[26px]
+        group
+        aspect-square
+        flex flex-col items-center justify-center
+        p-8
         border border-gray-200
         bg-white
-        shadow-[0px_16px_50px_rgba(0,0,0,0.10)]
-        min-h-[210px] sm:min-h-[240px]
+        text-center
+        cursor-pointer
       "
     >
-      <Image src={src} alt={alt} fill className="object-cover" />
+      {/* ICON */}
+      <div className="w-14 h-14 flex items-center justify-center rounded-full bg-gradient-to-br from-[#363DFE] to-[#5B62FF] text-white shadow-lg mb-5">
+        <Icon size={26} />
+      </div>
+
+      {/* TITLE */}
+      <h3 className="text-lg font-bold text-[#0B1025] mb-2">
+        {title}
+      </h3>
+
+      {/* DESC */}
+      <p className="text-sm text-gray-500 leading-relaxed">
+        {desc}
+      </p>
     </motion.div>
   );
 }
 
 /* =========================
-   ✅ CENTER BIG IMAGE CARD
+   DATA
 ========================= */
-function CenterBigCard({ src, alt }) {
-  return (
-    <motion.div
-      whileHover={{ y: -6, scale: 1.01 }}
-      transition={{ duration: 0.25 }}
-      className="
-        relative overflow-hidden
-        rounded-[30px]
-        border border-gray-200
-        bg-white
-        shadow-[0px_22px_75px_rgba(0,0,0,0.12)]
-        min-h-[420px] sm:min-h-[520px] lg:min-h-[560px]
-      "
-    >
-      <Image src={src} alt={alt} fill className="object-cover" />
-    </motion.div>
-  );
-}
+const features = [
+  {
+    icon: BookOpen,
+    title: "Study Materials",
+    desc: "Curated notes and exam-focused resources.",
+  },
+  {
+    icon: Video,
+    title: "Recorded Sessions",
+    desc: "Revise anytime with recorded lessons.",
+  },
+  {
+    icon: Sparkles,
+    title: "AI Driven",
+    desc: "Personal AI-powered learning assistant.",
+  },
+  {
+    icon: FileText,
+    title: "Mock Tests",
+    desc: "Exam-level mock tests with insights.",
+  },
+  {
+    icon: Laptop,
+    title: "Workshops",
+    desc: "Hands-on workshops with experts.",
+  },
+  {
+    icon: Users,
+    title: "Mentorship",
+    desc: "One-on-one expert mentoring.",
+  },
+  {
+    icon: MessageCircle,
+    title: "Community",
+    desc: "Discuss, learn, and grow together.",
+  },
+  {
+    icon: Heart,
+    title: "Personalization",
+    desc: "Customized learning paths for you.",
+  },
+];

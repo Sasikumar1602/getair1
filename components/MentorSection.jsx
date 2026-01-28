@@ -278,7 +278,7 @@ export default function SmartProgramsSection() {
           {/* Programs small badge */}
           <div className="flex justify-center">
             <div className="px-4 py-2 rounded-md bg-white text-[#0B3D86] text-[12px] font-bold tracking-wide flex items-center gap-2">
-              <span className="h-2 w-2 rounded-sm bg-[#363DFE]" />
+              <Image src="/icons/bluerectangle.png" alt="" width={14} height={14} />
               PROGRAMS
             </div>
           </div>

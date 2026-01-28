@@ -159,7 +159,7 @@ export default function Testimonial() {
           className="text-center max-w-3xl mx-auto mb-14"
         >
           <div className="inline-flex items-center gap-2 px-3 py-1 border border-[#EAE9E7] rounded-md text-[12px] font-medium tracking-wide">
-            <span className="w-3 h-3 rounded-[3px] bg-[#5ADAFF]" />
+            <Image src="/icons/bluerectangle.png" alt="" width={14} height={14} />
             TESTIMONIAL
           </div>
 

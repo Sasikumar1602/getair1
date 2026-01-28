@@ -80,9 +80,9 @@ export default function Home() {
       <section id="mentor">
         <Mentor/>
       </section>
-      <section id="powerful">
+      {/* <section id="powerful">
         <PowerfulFeaturesLayout />
-      </section>
+      </section> */}
       {/* <section id="features">
         <KeyFeatures />
       </section> */}
